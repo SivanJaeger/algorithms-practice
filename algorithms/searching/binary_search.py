@@ -1,6 +1,7 @@
 """Iterative binary search over a sorted sequence.
 
-Time complexity: O(log n) in the best, average, and worst case, since each
+Time complexity: O(1) best case, when the target is found on the first
+comparison; O(log n) average and worst case, since each subsequent
 comparison halves the remaining search space.
 Auxiliary space complexity: O(1), since the search uses a fixed number of
 index variables regardless of input size.

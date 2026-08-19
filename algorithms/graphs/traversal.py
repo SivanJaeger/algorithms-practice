@@ -10,7 +10,8 @@ visited once and every edge is examined once.
 Auxiliary space complexity: O(V), for the visited set and the queue/stack
 used to drive the traversal.
 """
-from typing import Dict, List, Sequence
+from collections import deque
+from typing import Deque, Dict, List
 
 
 Graph = Dict[str, List[str]]
@@ -35,9 +36,9 @@ def breadth_first_search(graph: Graph, start: str) -> List[str]:
 
     visited = {start}
     order = [start]
-    queue: List[str] = [start]
+    queue: Deque[str] = deque([start])
     while queue:
-        vertex = queue.pop(0)
+        vertex = queue.popleft()
         for neighbor in graph[vertex]:
             if neighbor not in visited:
                 visited.add(neighbor)

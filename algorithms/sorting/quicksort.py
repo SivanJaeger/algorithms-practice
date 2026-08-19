@@ -2,9 +2,12 @@
 
 Time complexity: O(n log n) on average, since the pivot typically splits the
 list into two roughly equal halves across O(log n) levels of recursion.
-Worst case is O(n^2), which happens when each pivot choice fails to split
-the remaining elements evenly (e.g. an already-sorted list combined with a
-poor pivot strategy).
+Worst case is O(n^2), which happens when repeated pivot choices produce
+highly unbalanced partitions (one side empty or near-empty), so the
+recursion depth grows to O(n) instead of O(log n). This implementation
+picks the middle element as the pivot, so which inputs trigger the worst
+case depends on the specific values and their arrangement, not simply
+whether the list is already sorted.
 Auxiliary space complexity: O(n) per level of recursion for the new lists
 built by the comprehensions, plus O(n) for the recursion stack in the worst
 case, giving O(n) on average and O(n^2) total allocation in the worst case.

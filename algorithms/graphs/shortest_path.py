@@ -9,11 +9,20 @@ algorithm relies on the invariant that once a vertex is popped from the
 priority queue, its shortest distance is final, which does not hold if
 edges can have negative weight.
 
-Time complexity: O((V + E) log V), since each vertex is popped from the
-heap once and each edge may push one entry onto the heap, each heap
-operation costing O(log V).
-Auxiliary space complexity: O(V + E), for the distance and predecessor
-maps plus the heap, which can hold up to one entry per edge.
+This is a lazy-deletion implementation: relaxing an edge pushes a new heap
+entry rather than decreasing an existing one in place, so a vertex can end
+up with multiple entries in the heap. Outdated entries (for a vertex
+already finalized via ``visited``) are simply skipped when popped, instead
+of being removed from the heap up front.
+
+Time complexity: O((V + E) log V). The heap holds at most one entry per
+edge relaxation, i.e. O(E) entries overall, so each push and pop costs
+O(log E), which is O(log V) since E is at most V^2. Every edge can trigger
+at most one push, giving O(E log V) for heap operations, plus O(V) for the
+outer loop over vertices, for a total of O((V + E) log V).
+Auxiliary space complexity: O(V + E), for the adjacency representation,
+the distance and predecessor maps (O(V) each), the visited set (O(V)), and
+the heap, which can hold up to one entry per edge (O(E)).
 """
 from heapq import heappop, heappush
 from typing import Dict, List, Optional, Tuple

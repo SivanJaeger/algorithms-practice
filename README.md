@@ -2,11 +2,10 @@
 
 ![Tests](https://github.com/SivanJaeger/algorithms-practice/actions/workflows/tests.yml/badge.svg)
 
-This is a learning and portfolio repository. It contains algorithms and
-data structures that I implemented independently in Python, along with
-tests for each one. The goal is to practice algorithmic thinking, correct
-handling of edge cases, complexity analysis, and organizing a small Python
-project with automated tests.
+This is a learning and portfolio repository. It contains Python
+implementations of algorithms and data structures that I use to practice
+algorithmic thinking, testing, complexity analysis, and project
+organization.
 
 ## Goals
 
@@ -73,7 +72,7 @@ All 58 tests pass as of the current version of this repository.
 
 | Implementation | Category | Time complexity | Auxiliary space |
 |---|---|---|---|
-| [`binary_search`](algorithms/searching/binary_search.py) | Searching | O(log n) | O(1) |
+| [`binary_search`](algorithms/searching/binary_search.py) | Searching | O(1) best, O(log n) average and worst | O(1) |
 | [`quicksort`](algorithms/sorting/quicksort.py) | Sorting | O(n log n) average, O(n²) worst | O(n) average, O(n²) worst |
 | [`merge_sort`](algorithms/sorting/merge_sort.py) | Sorting | O(n log n) | O(n) |
 | [`breadth_first_search`](algorithms/graphs/traversal.py) | Graphs | O(V + E) | O(V) |

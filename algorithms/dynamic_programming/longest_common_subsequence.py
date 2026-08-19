@@ -19,7 +19,8 @@ def longest_common_subsequence(a: Sequence[T], b: Sequence[T]) -> list[T]:
 
     A subsequence preserves relative order but need not be contiguous. If
     multiple longest common subsequences exist, one of them is returned;
-    which one depends on tie-breaking during table construction.
+    which one depends on tie-breaking while walking the completed table
+    backward to reconstruct the subsequence.
 
     Args:
         a: The first sequence.
